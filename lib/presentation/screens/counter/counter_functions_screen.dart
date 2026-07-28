@@ -92,6 +92,7 @@ class _CounterFunctionsScreenState extends State<CounterFunctionsScreen> {
           FloatingActionButton(
             onPressed: () {
               setState(() {
+                if (clickCounter == 0) return;
                 clickCounter--;
               });
             },
