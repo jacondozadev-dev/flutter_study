@@ -15,6 +15,8 @@ class _CounterFunctionsScreenState extends State<CounterFunctionsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Counter Functions'),
+
+        // Forma de mostrar un botón al inicio de la AppBar, a la izquierda
         leading: IconButton(
           icon: const Icon(Icons.refresh_rounded),
           onPressed: () {
@@ -23,6 +25,18 @@ class _CounterFunctionsScreenState extends State<CounterFunctionsScreen> {
             });
           },
         ),
+
+        // Forma de mostrar un botón al final de la AppBar, a la derecha
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh_rounded),
+            onPressed: () {
+              setState(() {
+                clickCounter = 0;
+              });
+            },
+          ),
+        ],
       ),
       body: Center(
         child: Column(
