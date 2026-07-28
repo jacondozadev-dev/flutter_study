@@ -9,14 +9,16 @@ class CounterFunctionsScreen extends StatefulWidget {
 
 class CustomButton extends StatelessWidget {
   final IconData icon;
+  final VoidCallback? onPressed;
 
-  const CustomButton({super.key, required this.icon});
+  const CustomButton({super.key, required this.icon, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      shape: const StadiumBorder(),
-      onPressed: () {},
+      // Propiedad para cambiar la forma del botón a una forma de "stadium" (ovalada)
+      // shape: const StadiumBorder(),
+      onPressed: onPressed,
       child: Icon(icon),
     );
   }
@@ -75,15 +77,37 @@ class _CounterFunctionsScreenState extends State<CounterFunctionsScreen> {
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          CustomButton(icon: Icons.refresh_outlined),
+          CustomButton(
+            icon: Icons.refresh_outlined,
+            onPressed: () {
+              setState(() {
+                clickCounter = 0;
+              });
+            },
+          ),
 
           const SizedBox(height: 10),
 
-          CustomButton(icon: Icons.plus_one),
+          CustomButton(
+            icon: Icons.plus_one,
+            onPressed: () {
+              setState(() {
+                clickCounter++;
+              });
+            },
+          ),
 
           const SizedBox(height: 10),
 
-          CustomButton(icon: Icons.exposure_minus_1),
+          CustomButton(
+            icon: Icons.exposure_minus_1,
+            onPressed: () {
+              setState(() {
+                if (clickCounter == 0) return;
+                clickCounter--;
+              });
+            },
+          ),
         ],
       ),
     );
