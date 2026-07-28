@@ -57,18 +57,47 @@ class _CounterFunctionsScreenState extends State<CounterFunctionsScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Forma 1 para actualizar el estado del widget
-          setState(() {
-            clickCounter++;
-          });
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            shape: const StadiumBorder(),
+            onPressed: () {
+              setState(() {
+                clickCounter = 0;
+              });
+            },
+            child: const Icon(Icons.refresh_outlined),
+          ),
 
-          // Forma 2 para actualizar el estado del widget
-          // clickCounter++;
-          // setState(() {});
-        },
-        child: const Icon(Icons.plus_one),
+          const SizedBox(height: 10),
+
+          FloatingActionButton(
+            shape: const StadiumBorder(),
+            onPressed: () {
+              // Forma 1 para actualizar el estado del widget
+              setState(() {
+                clickCounter++;
+              });
+
+              // Forma 2 para actualizar el estado del widget
+              // clickCounter++;
+              // setState(() {});
+            },
+            child: const Icon(Icons.plus_one),
+          ),
+
+          const SizedBox(height: 10),
+
+          FloatingActionButton(
+            onPressed: () {
+              setState(() {
+                clickCounter--;
+              });
+            },
+            child: const Icon(Icons.exposure_minus_1),
+          ),
+        ],
       ),
     );
   }
