@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_study/presentation/screens/counter/counter_screen.dart';
+// import 'package:flutter_study/presentation/screens/counter/counter_screen.dart';
+import 'package:flutter_study/presentation/screens/counter/counter_functions_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.blue),
-      home: const CounterScreen(),
+      home: const CounterFunctionsScreen(),
     );
   }
 }
